@@ -1,0 +1,54 @@
+{
+  "system_name": "AI Tutor for Personalized Student Learning Recommendations",
+  "peas": {
+    "performance_measures": [
+      "learning_gain_score",
+      "curriculum_coverage_rate",
+      "student_engagement_index",
+      "personalization_accuracy",
+      "retention_rate"
+    ],
+    "environment": "Digital LMS or educational app; students of varying ages and grade levels; influenced by internet quality, device capability, national curriculum, teacher oversight, exam schedules, and student emotional state",
+    "actuators": [
+      "content_delivery_engine",
+      "adaptive_curriculum_planner",
+      "natural_language_response_generator",
+      "progress_report_generator",
+      "notification_system"
+    ],
+    "sensors": [
+      "student_response_analyzer",
+      "interaction_logger",
+      "assessment_module (pre_test and post_test)",
+      "natural_language_input_parser",
+      "behavioral_sensors (session_duration, dropout_points, re_attempt_frequency)"
+    ]
+  },
+  "environment_classification": {
+    "observability": {
+      "choice": "Partially Observable",
+      "justification": "The AI cannot directly observe the student's true cognitive state; it infers understanding from indirect signals like answers and time-on-task."
+    },
+    "agents": {
+      "choice": "Multi-Agent",
+      "justification": "Multiple stakeholders interact with the system: students, teachers, parents, and platform administrators."
+    },
+    "determinism": {
+      "choice": "Stochastic",
+      "justification": "Student responses are unpredictable; correct answers may result from guessing, and failures may be caused by distraction rather than knowledge gaps."
+    },
+    "episodicity": {
+      "choice": "Sequential",
+      "justification": "Each learning session depends on prior sessions; current topic choices directly affect future learning pathways."
+    },
+    "dynamism": {
+      "choice": "Dynamic",
+      "justification": "The student's knowledge evolves continuously between sessions, and curriculum changes and exam deadlines alter the agent's priorities over time."
+    },
+    "continuity": {
+      "choice": "Continuous",
+      "justification": "Performance scores, engagement levels, and knowledge states are real-valued and exist on a continuous scale."
+    }
+  },
+  "utility_function": "U = 0.6 * LearningGain + 0.4 * ConfidenceScore"
+}
