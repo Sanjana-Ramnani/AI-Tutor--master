@@ -2,53 +2,67 @@
   "system_name": "AI Tutor for Personalized Student Learning Recommendations",
   "peas": {
     "performance_measures": [
-      "learning_gain_score",
-      "curriculum_coverage_rate",
-      "student_engagement_index",
-      "personalization_accuracy",
-      "retention_rate"
+      "Learning Gain Score - Percentage improvement in student test scores before and after AI-guided sessions",
+      "Curriculum Coverage Rate - Percentage of assigned syllabus topics completed within scheduled time frame",
+      "Student Engagement Index - Average session duration, question-answer interactions, and exercise completion rate",
+      "Personalization Accuracy - Degree to which recommended content matches student's knowledge level and learning pace",
+      "Retention Rate - Percentage of students who return for follow-up sessions and demonstrate concept retention"
     ],
-    "environment": "Digital LMS or educational app; students of varying ages and grade levels; influenced by internet quality, device capability, national curriculum, teacher oversight, exam schedules, and student emotional state",
+    "environment": "Digital LMS or educational app; students of varying ages and grade levels; influenced by internet connectivity quality, device capability (smartphone/laptop), national curriculum standards, teacher oversight, parental involvement, homework deadlines, exam schedules, and student emotional state",
     "actuators": [
-      "content_delivery_engine",
-      "adaptive_curriculum_planner",
-      "natural_language_response_generator",
-      "progress_report_generator",
-      "notification_system"
+      "Content Delivery Engine - Displays text lessons, video explanations, interactive simulations, and quizzes",
+      "Adaptive Curriculum Planner - Dynamically reorders and selects next topics based on student performance data",
+      "Natural Language Response Generator - Produces text/voice explanations and hints in response to student questions",
+      "Progress Report Generator - Sends automated performance reports to students, parents, and teachers",
+      "Notification System - Sends reminders, encouragement messages, and alerts for pending assignments"
     ],
     "sensors": [
-      "student_response_analyzer",
-      "interaction_logger",
-      "assessment_module (pre_test and post_test)",
-      "natural_language_input_parser",
-      "behavioral_sensors (session_duration, dropout_points, re_attempt_frequency)"
+      "Student Response Analyzer - Captures answers to MCQs, fill-in-the-blank, and open-ended questions in real time",
+      "Interaction Logger - Records time spent per topic, number of hints requested, and navigation patterns",
+      "Assessment Module - Pre-tests and post-tests that measure knowledge level before and after each learning unit",
+      "Natural Language Input Parser - Reads typed or voice-input questions from students to detect confusion or misunderstanding",
+      "Behavioral Sensors - Monitors session duration, dropout points, and re-attempt frequency to infer motivation and difficulty"
     ]
   },
   "environment_classification": {
     "observability": {
       "choice": "Partially Observable",
-      "justification": "The AI cannot directly observe the student's true cognitive state; it infers understanding from indirect signals like answers and time-on-task."
+      "justification": "The AI cannot directly observe the student's true cognitive state, emotional condition, or off-platform distractions; it infers understanding from indirect signals like answers, clicks, and time-on-task"
     },
     "agents": {
       "choice": "Multi-Agent",
-      "justification": "Multiple stakeholders interact with the system: students, teachers, parents, and platform administrators."
+      "justification": "Multiple stakeholders interact with the system: students, teachers, parents, and platform administrators; teachers may override AI recommendations and peer interactions influence learning"
     },
     "determinism": {
       "choice": "Stochastic",
-      "justification": "Student responses are unpredictable; correct answers may result from guessing, and failures may be caused by distraction rather than knowledge gaps."
+      "justification": "Student responses are unpredictable; correct answers may result from guessing, and failures may be caused by distraction or anxiety rather than actual knowledge gaps"
     },
     "episodicity": {
       "choice": "Sequential",
-      "justification": "Each learning session depends on prior sessions; current topic choices directly affect future learning pathways."
+      "justification": "Each learning session depends on prior sessions; current topic choices directly affect future learning pathways and what can be taught tomorrow"
     },
     "dynamism": {
       "choice": "Dynamic",
-      "justification": "The student's knowledge evolves continuously between sessions, and curriculum changes and exam deadlines alter the agent's priorities over time."
+      "justification": "The student's knowledge evolves continuously between sessions, new curriculum content may be added by teachers, and external deadlines (exams) alter the agent's priorities over time"
     },
-    "continuity": {
+    "granularity": {
       "choice": "Continuous",
-      "justification": "Performance scores, engagement levels, and knowledge states are real-valued and exist on a continuous scale."
+      "justification": "Performance scores, engagement levels, and knowledge states are real-valued and exist on a continuous scale; the AI must handle real-valued inputs such as response time and accuracy percentages"
     }
   },
-  "utility_function": "U = 0.6 * LearningGain + 0.4 * ConfidenceScore"
+  "utility_function": "U = 0.6 * LearningGain + 0.4 * ConfidenceScore",
+  "utility_function_explanation": {
+    "trade_off": "Learning Speed vs Student Confidence",
+    "definition": {
+      "LearningGain": "Actual improvement in test scores and conceptual mastery",
+      "ConfidenceScore": "Student self-reported comfort and engagement levels measured via in-session feedback"
+    },
+    "weight_doubling_scenario": {
+      "original_weights": "U = 0.6 * LearningGain + 0.4 * ConfidenceScore",
+      "doubled_learning_weight": "U = 1.2 * LearningGain + 0.4 * ConfidenceScore",
+      "consequence": "Agent would aggressively advance topic difficulty even when student shows hesitation",
+      "short_term_effect": "Improved academic scores and curriculum coverage",
+      "long_term_effect": "Increased dropout rates, reduced motivation, damaged student confidence, prioritizes curriculum completion over emotional well-being - undesirable for sustained learning development"
+    }
+  }
 }
